@@ -384,7 +384,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  save('เพิ่มแล้ว');keep(render)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,id=b.dataset.id;
  if(c!=='reset')ui.reset=false;
- const act={layer:()=>ui.layer=b.dataset.k,pf:()=>ui.pf=b.dataset.k,sf:()=>ui.sf=b.dataset.k,
+ const act={layer:()=>{ui.layer=b.dataset.k},pf:()=>{ui.pf=b.dataset.k},sf:()=>{ui.sf=b.dataset.k},
  tdel:()=>{S.tasks=S.tasks.filter(t=>t.id!==id);save('ลบแล้ว')},
  flush:()=>{const f=S.tasks.filter(t=>t.q===3);if(!f.length)return;S.flushed=f;S.tasks=S.tasks.filter(t=>t.q!==3);save('Flush แล้ว 🚽')},
  unflush:()=>{S.tasks.push(...(S.flushed||[]));S.flushed=null;save('ย้อนกลับแล้ว')},
