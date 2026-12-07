@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOILET of CEO Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: executive control room, calm and exact
+   IDEA: a CEO's operating manual + instrument panel built on six letters T-O-I-L-E-T
+   PICTURE: the six-colour TOILET band and live radar / health bars from the user's own data
+   COLOUR and TYPE: deep navy rail, white work surface, the six pillar colours from the drafts; Kanit
+   LAYOUT: fixed menu rail (top scroller on phones), one module at a time in the main panel */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0e131d);--card:light-dark(#fff,#161d2b);--ink:light-dark(#172033,#e8ecf4);--mut:light-dark(#5b6578,#9aa4b8);--line:light-dark(#e2e6ee,#263145);--soft:light-dark(#f6f8fb,#1b2333);--nav:#14213d;--acc:light-dark(#2563eb,#6b9bff);--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Kanit,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(26px,3.4vw,38px);font-weight:600}h2{font-size:22px;font-weight:600}h3{font-size:17px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.rail,.noprint{display:none!important}.app{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--nav);color:#e6ebf5;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px}
+.brand{padding:0 8px}.brand b{display:block;font-size:22px;letter-spacing:.5px}.brand small{color:#9fb0d0;font-size:13px}
+.letters{display:flex;gap:3px;margin:10px 0 0}.letters i{flex:1;height:6px;border-radius:3px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#c9d3e8;text-decoration:none;font-size:15px;min-height:44px}
+.nav a span{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:#ffffff14;font-size:12px;font-weight:600;flex:none}
+.nav a:hover{background:#ffffff10}.nav a.on{background:#fff;color:var(--nav);font-weight:500}.nav a.on span{background:var(--nav);color:#fff}
+.credit{margin-top:auto;font-size:12px;color:#8ea0c2;padding:0 8px}
+main{padding:clamp(18px,3vw,40px);max-width:1240px;width:100%}
+@media(max-width:900px){.app{grid-template-columns:1fr}.rail{position:sticky;height:auto;padding:12px;gap:8px;z-index:5}.brand{display:flex;align-items:baseline;gap:10px}.brand b{font-size:18px}.letters,.credit{display:none}.nav{flex-direction:row;overflow-x:auto;gap:4px}.nav a{flex:none;padding:8px 12px}}
+</style>
+<div class="app">
+<aside class="rail noprint">
+  <div class="brand"><b>TOILET of CEO</b><small>Framework Management System</small>
+    <div class="letters"><i style="background:#ef4444"></i><i style="background:#f97316"></i><i style="background:#3b82f6"></i><i style="background:#22c55e"></i><i style="background:#a855f7"></i><i style="background:#94a3b8"></i></div></div>
+  <nav class="nav" id="nav">
+    <a href="#home"><span>⌂</span>ภาพรวม (Main)</a>
+    <a href="#framework"><span>6</span>กรอบแนวคิด TOILET</a>
+    <a href="#kpi"><span>%</span>KPI Monitor</a>
+    <a href="#projects"><span>30</span>30 โครงการต้นแบบ</a>
+    <a href="#matrix"><span>Q</span>Matrix Success</a>
+    <a href="#assess"><span>✓</span>Checklist ประเมินตนเอง</a>
+    <a href="#strategy"><span>↗</span>CEO Strategy Plan</a>
+    <a href="#data"><span>⇅</span>ข้อมูล & ตั้งค่า</a>
+  </nav>
+  <div class="credit">นิยามและพัฒนาโดย<br><b style="color:#dfe6f5">TKO_Kiitanan ONSEE</b><br>TOILET Framework v4.0</div>
+</aside>
+<main>
+<style>
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}
+.head p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat b{display:block;font-size:clamp(28px,3vw,38px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}.stat small{color:var(--mut);font-size:14px}
+.muted{color:var(--mut)}.small{font-size:14px}.tiny{font-size:13px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 16px;min-height:44px;font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}.btn.dark{background:var(--nav);color:#fff;border-color:var(--nav)}.btn.danger{color:var(--bad);border-color:currentColor}
+.btn:hover{filter:brightness(1.05)}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 10px;font-size:16px;min-height:42px;width:100%}
+textarea{min-height:42px;resize:vertical}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.L{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#fff;font-weight:700;flex:none}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:13px;color:var(--mut);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px}.tabs button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.radar{width:100%;max-width:420px;display:block;margin:auto}
+.note{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--mut)}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--nav);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sec{margin-top:26px}.qg{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.qg{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<div id="view"><p class="muted">กำลังโหลดระบบ TOILET of CEO…</p></div>
+</main>
+</div>
+<div class="toast" id="toast">บันทึกแล้ว</div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+/* ===================== MASTER DATA (รวมจาก Draft 2–12) ===================== */
+const P=[
+{k:'T1',l:'T',n:'Transparency',th:'ความโปร่งใส',c:'#ef4444',
+ beh:{n:'Trustworthiness',th:'ความน่าเชื่อถือที่สร้างจากพฤติกรรม',q:'ความจริงคือรากฐานของความสัมพันธ์',a:'กล้ายอมรับข้อผิดพลาด (Ownership) และรักษาคำพูดในทุกระดับ'},
+ pro:{b:'Lean: Waste ID',q:'เห็นกระบวนการทั้งหมดเพื่อลดคอขวด',a:'ทำ Value Stream Mapping (VSM) เปิดเผยจุดสูญเปล่า (Waste) ในกระบวนการให้ทุกคนเห็นอย่างโปร่งใส'},
+ dig:{t:['Dashboards','Web Apps'],m:'Web-Based Management Portal',c:'สร้างความโปร่งใสผ่านข้อมูล Real-time ให้ทุกคนเห็นความจริงชุดเดียวกัน',i:['Web App รวมศูนย์ข้อมูลการบริหาร (Truth Portal)','Real-time Dashboards แสดงงบประมาณและเป้าหมายรายแผนก']},
+ life:'กล้าเผชิญหน้ากับความจริงของสถานะชีวิตปัจจุบัน',
+ pj:[['Open-Book Management','เปิดเผยเป้าหมายและงบประมาณแบบ Real-time ให้พนักงานทุกระดับ'],['Value Stream Visualization','ติดแผนผังกระบวนการขนาดใหญ่ในออฟฟิศเพื่อระบุคอขวด'],['The Truth Portal','ระบบแจ้งเบาะแส/ข้อผิดพลาดโดยไม่ลงโทษ (No-Blame Culture)'],['Weekly CEO Brief','จดหมายข่าว CEO สรุปทั้งความสำเร็จและความล้มเหลวประจำสัปดาห์'],['Clear-Path Onboarding','ปฐมนิเทศที่แสดงเส้นทางอาชีพชัดเจนตั้งแต่วันแรก']]},
+{k:'O',l:'O',n:'Observation',th:'ช่างสังเกต',c:'#f97316',
+ beh:{n:'Open-mindedness',th:'การเปิดรับสิ่งใหม่โดยไม่ตัดสิน',q:'เปิดรับสิ่งใหม่โดยไม่ด่วนตัดสิน',a:'ไม่ใช้ประสบการณ์เดิมมาปิดกั้นไอเดียใหม่ (No Confirmation Bias)'},
+ pro:{b:'Lean: Gemba',q:'สังเกตการณ์ ณ จุดเกิดเหตุจริง',a:'Gemba Walk — CEO ลงสังเกตหน้างานจริง เก็บข้อมูลเชิงพฤติกรรมที่ไม่ปรากฏในรายงานตัวเลข'},
+ dig:{t:['IoT Sensors','AppSheet'],m:'Smart Gemba Tracker',c:'ใช้เทคโนโลยีสังเกตการณ์หน้างานจริงแทนการรออ่านรายงานอย่างเดียว',i:['ติดตั้ง IoT Sensors ตรวจจับประสิทธิภาพเครื่องจักรและสภาพแวดล้อม','AppSheet สำหรับ Digital Audit ระหว่างเดิน Gemba Walk','บันทึกและตอบสนองปัญหาหน้างานภายใน 1 ชม.']},
+ life:'เปิดรับวิธีการพัฒนาชีวิตใหม่ ๆ และเครื่องมือ AI',
+ pj:[['CEO Gemba Day','CEO ลงไปทำงานร่วมกับระดับปฏิบัติการเดือนละครั้ง'],['Customer Shadowing','ส่งทีมสังเกตการใช้งานสินค้าของลูกค้าในสถานที่จริง'],['Eye-on-Waste Audit','ประกวดค้นหาจุดสิ้นเปลืองในออฟฟิศผ่านการถ่ายรูป'],['Behavior Analytics Lab','วิเคราะห์การใช้พื้นที่ทำงานเพื่อปรับปรุง Layout'],['Silent Observation Hour','ชั่วโมงเงียบให้หัวหน้างานสังเกตพฤติกรรมการทำงานของทีม']]},
+{k:'I',l:'I',n:'Integrity',th:'สัจจะ / มาตรฐาน',c:'#3b82f6',
+ beh:{n:'Individuality + Integrity',th:'ความเป็นตัวของตัวเองที่ถูกต้อง',q:'เป็นตัวเองในทางที่ถูกต้อง',a:'มีเอกลักษณ์ของตัวเอง แต่เคารพกติกาและผลประโยชน์ส่วนรวม'},
+ pro:{b:'Sigma: Control',q:'รักษามาตรฐานความถูกต้องแม่นยำ',a:'สร้าง Standard Work รักษาความซื่อสัตย์ต่อคุณภาพ ลดความเบี่ยงเบน (Variation) ของผลลัพธ์'},
+ dig:{t:['DMAIC','AI Analytics'],m:'Quality Control AI',c:'ความแม่นยำระดับ Six Sigma คือการรักษามาตรฐานงานอย่างซื่อสัตย์',i:['ใช้ DMAIC (Define-Measure-Analyze-Improve-Control) ปรับปรุงคุณภาพ','AI Analytics วิเคราะห์สาเหตุ Defect ล่วงหน้า (Predictive)']},
+ life:'รักษาคำพูดกับตนเองในเรื่องสุขภาพและวินัย',
+ pj:[['Standard Work 2.0','คู่มือการทำงานแบบวิดีโอสั้น ให้มาตรฐานไม่เพี้ยน'],['Integrity Shield Program','รับรองพนักงานที่รักษามาตรฐานคุณภาพดีเด่น'],['Automated Error-Proofing','ระบบป้องกันความผิดพลาด (Poka-Yoke) ในซอฟต์แวร์'],['Peer-Audit Circle','ตรวจสอบความถูกต้องระหว่างแผนก'],['Ethics Compliance Hackathon','ระดมสมองแก้จุดโหว่เชิงจริยธรรมในองค์กร']]},
+{k:'L',l:'L',n:'Letting Go',th:'ปล่อยวาง / ลดความสูญเปล่า',c:'#22c55e',
+ beh:{n:'Letting Go',th:'การรู้จักปล่อยวางอีโก้',q:'ปล่อยวางอีโก้ เพื่อเดินต่อ',a:'ไม่แบกความล้มเหลว (Regret) หรือความภูมิใจที่มากเกินไป (Ego)'},
+ pro:{b:'Lean: JIT',q:'ปล่อยวางคลังสินค้าและงานส่วนเกิน',a:'ใช้ Just-In-Time ลด Inventory ที่ไม่จำเป็น ตัดอีโก้ที่อยากสะสมทรัพยากรเกินจำเป็น'},
+ dig:{t:['Web Apps','Dashboards'],m:'Automated Workflow Engine',c:'ปล่อยวางกระบวนการที่ไร้ค่า (Waste) ผ่านระบบอัตโนมัติ',i:['Web App ระบบอนุมัติอัตโนมัติ (E-Approval)','Inventory Dashboard แจ้งเตือนของค้างสต็อก']},
+ life:'ตัดสิ่งที่ไม่สำคัญทิ้งอย่างเด็ดขาดโดยไม่เสียดาย',
+ pj:[['Paperless CEO Office','ยกเลิกกระดาษและลดขั้นตอนอนุมัติที่ซ้ำซ้อน'],['Inventory Flush','เคลียร์สินค้าคงคลังที่ค้างเกิน 1 ปี ลดต้นทุนถือครอง'],['Meeting Fasting','กำหนดวันห้ามประชุมเพื่อ Deep Work'],['Ego-Free Feedback','ประเมิน 360 องศาแบบไม่ระบุตัวตน เน้นติเพื่อก่อ'],['Task Deletion Challenge','ค้นหาและยกเลิกรายงานที่ไม่มีคนอ่าน']]},
+{k:'E',l:'E',n:'Empathy',th:'เข้าใจคน',c:'#a855f7',
+ beh:{n:'Emotional Intelligence',th:'ความฉลาดทางอารมณ์',q:'เข้าใจใจตัวเอง และใจผู้อื่น',a:'ตระหนักรู้ในอารมณ์ก่อนสื่อสาร เพื่อรักษาสัมพันธภาพในทีม'},
+ pro:{b:'Sigma: VOC',q:'เข้าใจความต้องการที่แท้จริงของผู้ใช้',a:'ฟัง Voice of Customer (VOC) และ Voice of Employee เพื่อวิเคราะห์ Critical to Quality (CTQ)'},
+ dig:{t:['AI Analytics','AppSheet'],m:'Sentiment Analysis App',c:'เข้าถึงใจพนักงานและลูกค้าด้วยข้อมูลความรู้สึกที่วัดค่าได้',i:['AppSheet รับ Feedback ความพึงพอใจรายวัน','AI Analytics วิเคราะห์อารมณ์และระดับ Burnout ของทีม']},
+ life:'เข้าใจและเผื่อแผ่พลังงานบวกให้คนรอบข้างและสังคม',
+ pj:[['Emotional Climate Survey','วัดความรู้สึกของทีมรายวันผ่านแอป'],['Customer Journey Heartbeat','Workshop ให้พนักงานลองเป็นลูกค้า'],['Leader as a Coach','อบรมหัวหน้างานให้เป็นโค้ชที่ใช้ความเข้าใจนำทาง'],['Empathy Design Lab','ออกแบบสวัสดิการตามความต้องการเฉพาะบุคคล'],['Conflict Resolution Circles','พื้นที่กลางพูดคุยเพื่อลดความขัดแย้งในทีม']]},
+{k:'T2',l:'T',n:'Transformation',th:'การเปลี่ยนแปลง',c:'#64748b',
+ beh:{n:'Tenacity',th:'ความพยายามที่ต่อเนื่อง',q:'พากเพียรกลั่นกรองวิกฤต',a:'ไม่ล้มเลิกเมื่อเจออุปสรรค และปรับปรุงตนเองให้ดีขึ้นเสมอ'},
+ pro:{b:'Lean: Kaizen',q:'ปรับปรุงอย่างต่อเนื่องเพื่อผลลัพธ์ใหม่',a:'Kaizen Event / PDCA เปลี่ยนผ่านจากระบบเดิมสู่กระบวนการใหม่ที่สะอาดและรวดเร็ว'},
+ dig:{t:['DMAIC','SMART KPIs'],m:'Transformation War Room',c:'เปลี่ยนแปลงองค์กรด้วยข้อมูลเชิงกลยุทธ์ที่แม่นยำ',i:['กำหนด SMART KPIs เชื่อมโยงจากระดับล่างสู่ระดับบน','DMAIC วนลูปยกระดับองค์กรอย่างต่อเนื่อง']},
+ life:'หมั่นรีเซ็ตระบบชีวิตเพื่อมุ่งสู่ความสำเร็จขั้นกว่า',
+ pj:[['Kaizen Rocket','ประกวดปรับปรุงงานชิ้นเล็กที่ทำได้ภายใน 24 ชม.'],['Digital CEO Transformation','ปรับกระบวนการธุรกิจสู่แพลตฟอร์มดิจิทัล'],['Skills Re-mapping','Reskill พนักงานให้รับมือกับ AI'],['Waste-to-Wealth','นำของเสียจากการผลิตมาสร้างผลิตภัณฑ์ใหม่'],['The Future Flush','ทบทวนกลยุทธ์ทุกไตรมาสเพื่อทิ้งสิ่งที่ไม่ได้ผล']]}
+];
+const PK=Object.fromEntries(P.map(p=>[p.k,p]));
+const KPI=[
+['k1','T1','Lead Time Reduction','%',25,1],['k2','T1','Trust Index Score (เพิ่มขึ้น)','%',40,1],['k3','T1','Internal Communication Satisfaction','%',90,1],['k4','T1','อัตราการเข้าถึงข้อมูลของพนักงาน (Truth Portal)','%',90,1],
+['k5','O','Unreported Issues Found','เรื่อง/เดือน',10,1],['k6','O','First-Time Fix Rate (เพิ่มขึ้น)','%',30,1],['k7','O','Observation Log Completion','%',100,1],
+['k8','I','Defect Rate (DPMO)','DPMO',3.4,0],['k9','I','Standard Compliance Audit','%',98,1],['k10','I','Rework Cost Reduction','%',20,1],
+['k11','L','Non-Value Added Steps Removed','ขั้นตอน/แผนก',5,1],['k12','L','Inventory Carrying Cost Reduction','%',15,1],['k13','L','ลดเวลารออนุมัติและเอกสาร (E-Approval)','%',50,1],
+['k14','E','NPS / Customer Satisfaction','/10',9,1],['k15','E','Employee Engagement Index (เพิ่มขึ้น)','%',50,1],['k16','E','Retention Rate','%',95,1],
+['k17','T2','ROI from Kaizen','%',25,1],['k18','T2','New Revenue Stream from Innovation','% รายได้',10,1],['k19','T2','ROI of Change ต่อปี','%',20,1]
+].map(([id,p,n,u,t,hi])=>({id,p,n,u,t,hi}));
+const DIMS=['สุขภาพ','ทักษะ','งาน','เงิน','ครอบครัว','สังคม','ท่องเที่ยว','แบ่งปัน'];
+const DIMC=['#3b82f6','#10b981','#8b5cf6','#eab308','#ec4899','#6366f1','#f97316','#ef4444'];
+const DACT={
+'สุขภาพ':['นัดตรวจสุขภาพที่เลื่อนไว้ และจัดการเรื่องสุขภาพที่ค้างอยู่ก่อน','ล็อกเวลาออกกำลังกายสม่ำเสมอไว้ในปฏิทินทุกสัปดาห์'],
+'ทักษะ':['เลือก 1 ทักษะที่งานต้องใช้ทันที แล้วเรียนให้จบใน 30 วัน','วางแผนเรียนรู้ AI / ภาวะผู้นำ รายไตรมาส'],
+'งาน':['เคลียร์งานที่ถึง Deadline และปัญหาวิกฤตหน้างาน (Gemba)','ทำ Standard Work และมอบหมายงานธุรการซ้ำซ้อน'],
+'เงิน':['จัดการธุรกรรมที่เกี่ยวกับกฎหมายหรือเครดิตที่ค้างอยู่','ทบทวนแผนเกษียณและพอร์ตลงทุนรายไตรมาส'],
+'ครอบครัว':['นัดเวลาคุณภาพกับครอบครัวสัปดาห์นี้ แบบไร้มือถือ','วางแผนทริปสร้างสัมพันธ์ในครอบครัวล่วงหน้า'],
+'สังคม':['ลดวงสนทนาและงานสังคมที่บั่นทอนพลัง','ขยายเครือข่ายธุรกิจอย่างมีเป้าหมาย 1 กิจกรรม/เดือน'],
+'ท่องเที่ยว':['กำหนดวันพักผ่อนรีเซ็ตพลังให้ชัดเจน','วางแผนทริปพักผ่อนประจำปี'],
+'แบ่งปัน':['เริ่มแบ่งปันเล็ก ๆ 1 อย่างในเดือนนี้','วางแผน CSR หรือเป็น Mentor ส่งต่อความรู้อย่างต่อเนื่อง']};
+const Q=[{k:0,t:'Q1 สำคัญ & เร่งด่วน',v:'DO',c:'#ef4444',d:'วิกฤตที่ต้องจัดการทันทีเพื่อรักษา Integrity (I)'},{k:1,t:'Q2 สำคัญ & ไม่เร่งด่วน',v:'PLAN',c:'#10b981',d:'หัวใจของ Transformation (T) — พื้นที่สร้างความสำเร็จยั่งยืน'},{k:2,t:'Q3 ไม่สำคัญ & เร่งด่วน',v:'DELEGATE',c:'#f59e0b',d:'ใช้ Letting Go (L) มอบหมายให้ระบบหรือคนอื่นจัดการ'},{k:3,t:'Q4 ไม่สำคัญ & ไม่เร่งด่วน',v:'FLUSH',c:'#94a3b8',d:'ขยะทางการบริหารชีวิตที่ต้องกด Flush ทิ้ง'}];
+const ST={todo:['ยังไม่เริ่ม','#94a3b8'],doing:['กำลังดำเนินการ','#2563eb'],done:['เสร็จสิ้น','#16a34a'],hold:['พักไว้','#d97706']};
+
+/* ===================== STATE ===================== */
+const KEY='toilet_ceo_framework_v4';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function seedTasks(){return [
+['ตรวจสุขภาพประจำปีที่เลื่อนไม่ได้','สุขภาพ',0],['โปรเจกต์ที่ถึงกำหนด Deadline','งาน',0],['ธุรกรรมเครดิตที่ต้องทำทันที','เงิน',0],
+['เรียน AI และฝึกภาวะผู้นำ','ทักษะ',1],['ทริปครอบครัว เวลาคุณภาพไร้มือถือ','ครอบครัว',1],['เป็น Mentor ส่งต่อความรู้','แบ่งปัน',1],
+['ประชุมที่สรุปผ่านอีเมลได้','งาน',2],['จ่ายบิลรายเดือน → ตั้ง Auto-pay','เงิน',2],['ตอบแชททั่วไป','สังคม',2],
+['ไถหน้าจออย่างไร้จุดหมาย / เสพข่าวลบ','สังคม',3],['นอนดึกโดยเปล่าประโยชน์','สุขภาพ',3]].map(([t,d,q])=>({id:uid(),t,d,q,done:false}))}
+function seedItems(){return [
+['การออกกำลังกายสม่ำเสมอ','สุขภาพ','I',1],['การเรียนรู้เทคโนโลยี AI ใหม่ ๆ','ทักษะ','O',1],['การบริหารจัดการงบประมาณบริษัท','งาน','T1',0],['การวางแผนเกษียณและพอร์ตหุ้น','เงิน','T1',1],
+['เวลาคุณภาพกับสมาชิกในบ้าน','ครอบครัว','E',1],['การขยายเครือข่ายทางธุรกิจ','สังคม','E',2],['ทริปพักผ่อนประจำปีเพื่อรีเซ็ตพลัง','ท่องเที่ยว','L',1],['การเข้าร่วมกิจกรรมจิตอาสา','แบ่งปัน','T2',1]
+].map(([t,d,p,q])=>({id:uid(),t,d,p,q,s:0,a:0,plan:'',pg:0,res:''}))}
+function blank(){const strat={};P.forEach(p=>strat[p.k]=5);DIMS.forEach(d=>strat[d]=5);
+ return {v:4,kpi:{},proj:{},tasks:seedTasks(),flushed:null,prof:{name:'',pos:'',org:'',date:today(),time:''},items:seedItems(),strat,plan:null,sample:false}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||S.v!==4)S=blank();
+const ui={layer:'beh',pf:'all',sf:'all',reset:false};
+const toastEl=document.getElementById('toast');let tt;
+function save(msg){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}toastEl.textContent=msg||'บันทึกแล้ว';toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1200)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pr=k=>S.proj[k]||(S.proj[k]={st:'todo',pg:0,own:'',due:''});
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const f1=x=>x==null?'–':(Math.round(x*10)/10).toLocaleString('th-TH');
+
+/* ===================== CALCULATIONS ===================== */
+function att(k){const v=S.kpi[k.id];if(v==null||v==='')return null;const a=+v;if(isNaN(a))return null;
+ if(k.hi)return k.t?a/k.t*100:null;return a<=k.t?100:(a?k.t/a*100:100)}
+const stCls=x=>x==null?'muted':x>=100?'ok':x>=80?'warn':'bad';
+const stTxt=x=>x==null?'ยังไม่มีข้อมูล':x>=100?'บรรลุเป้า':x>=80?'ใกล้เป้า':'ต่ำกว่าเป้า';
+function pillarHealth(p){const ks=KPI.filter(k=>k.p===p.k).map(att).filter(x=>x!=null).map(x=>Math.min(x,100));
+ const pg=avg(p.pj.map((_,i)=>+pr(p.k+'-'+i).pg||0));return{kpi:avg(ks),proj:pg,strat:S.strat[p.k]*10}}
+function summary(){const kat=KPI.map(att).filter(x=>x!=null);const met=kat.filter(x=>x>=100).length;
+ const pjs=P.flatMap(p=>p.pj.map((_,i)=>pr(p.k+'-'+i)));const pAvg=avg(pjs.map(x=>+x.pg||0));const done=pjs.filter(x=>x.st==='done').length;
+ const sc=S.items.filter(i=>i.s>0);const aAvg=avg(sc.map(i=>i.s));const aAfter=avg(sc.filter(i=>i.a>0).map(i=>i.a));
+ const sAvg=avg(Object.values(S.strat));const kAvg=kat.length?avg(kat.map(x=>Math.min(x,100))):null;
+ const parts=[kAvg,pAvg,aAvg!=null?aAvg*10:null,sAvg*10].filter(x=>x!=null);
+ return{kat,met,kAvg,pAvg,done,aAvg,aAfter,sAvg,idx:avg(parts),nScored:sc.length}}
+
+/* ===================== RADAR (SVG) ===================== */
+function radar(labels,series,max=10,size=400){const n=labels.length,c=size/2,r=c-62;
+ const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[c+Math.cos(a)*r*v/max,c+Math.sin(a)*r*v/max]};
+ let g='';for(let l=1;l<=5;l++)g+=`<polygon points="${labels.map((_,i)=>pt(i,max*l/5).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`;
+ labels.forEach((L,i)=>{const[x,y]=pt(i,max);const[lx,ly]=pt(i,max*1.2);const cs=Math.cos(-Math.PI/2+i*2*Math.PI/n);
+  g+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly+4}" font-size="13" fill="var(--mut)" text-anchor="${Math.abs(cs)<.2?'middle':cs>0?'start':'end'}">${esc(L)}</text>`});
+ series.forEach(s=>{g+=`<polygon points="${s.v.map((v,i)=>pt(i,Math.max(0,Math.min(max,v||0))).join(',')).join(' ')}" fill="${s.c}" fill-opacity=".16" stroke="${s.c}" stroke-width="2.2" ${s.dash?'stroke-dasharray="6 5"':''}/>`;
+  s.v.forEach((v,i)=>{const[x,y]=pt(i,Math.max(0,Math.min(max,v||0)));g+=`<circle cx="${x}" cy="${y}" r="3" fill="${s.c}"/>`})});
+ return `<svg class="radar" viewBox="-40 0 ${size+80} ${size}" role="img" aria-label="Radar chart">${g}</svg>`}
+const Lb=p=>`<span class="L" style="background:${p.c}">${p.l}</span>`;
+const bar=(x,c)=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,x||0))}%;background:${c}"></i></div>`;
+
+/* ===================== VIEWS ===================== */
+const V={};
+V.home=()=>{const s=summary();const hp=P.map(p=>[p,pillarHealth(p)]);
+ const overdue=P.flatMap(p=>p.pj.map((x,i)=>({p,x,r:pr(p.k+'-'+i)}))).filter(o=>o.r.due&&o.r.due<today()&&o.r.st!=='done');
+ const lowK=KPI.map(k=>({k,a:att(k)})).filter(o=>o.a!=null&&o.a<80).sort((a,b)=>a.a-b.a).slice(0,3);
+ const q1=S.tasks.filter(t=>t.q===0&&!t.done).length,q4=S.tasks.filter(t=>t.q===3).length;
+ const acts=[];overdue.slice(0,3).forEach(o=>acts.push(`<b>เกินกำหนด:</b> ${esc(o.x[0])} (${o.p.n})`));
+ lowK.forEach(o=>acts.push(`<b>KPI ต่ำกว่าเป้า:</b> ${esc(o.k.n)} — ${f1(o.a)}% ของเป้า`));
+ if(q1)acts.push(`<b>Matrix Q1:</b> มี ${q1} เรื่องสำคัญ & เร่งด่วนที่ยังไม่เสร็จ`);if(q4)acts.push(`<b>Flush:</b> มี ${q4} รายการใน Q4 รอการกด Flush`);
+ const wk=[...hp].sort((a,b)=>a[1].strat-b[1].strat)[0];
+ return `<div class="head"><div><h1>ศูนย์บริหาร TOILET of CEO</h1><p>ภาพรวมทุกโมดูลในหน้าเดียว — หลักการ, พฤติกรรม, กระบวนการ Lean Six Sigma, KPI, 30 โครงการ, เครื่องมือดิจิทัล และ Matrix ชีวิต 8 มิติ</p></div>
+ <a class="btn dark noprint" href="#strategy" style="text-decoration:none">สร้างแผนกลยุทธ์ →</a></div>
+ ${S.sample?'<p class="note">กำลังแสดงข้อมูลตัวอย่าง — ล้างได้ที่เมนู ข้อมูล & ตั้งค่า</p>':''}
+ <div class="grid g4">
+  <div class="card stat" style="background:var(--nav);color:#fff;border:0"><small style="color:#b8c4dd">TOILET Index รวม</small><b>${s.idx==null?'–':Math.round(s.idx)}<span style="font-size:18px">/100</span></b><small style="color:#b8c4dd">เฉลี่ยจาก KPI, โครงการ, ประเมินตนเอง, กลยุทธ์</small></div>
+  <div class="card stat"><small>KPI บรรลุเป้า</small><b>${s.met}<span style="font-size:18px">/${KPI.length}</span></b><small>${s.kat.length?`มีข้อมูล ${s.kat.length} ตัว · เฉลี่ย ${f1(s.kAvg)}%`:'ยังไม่กรอกผลจริง'}</small></div>
+  <div class="card stat"><small>ความคืบหน้า 30 โครงการ</small><b>${f1(s.pAvg)}%</b><small>เสร็จแล้ว ${s.done} โครงการ</small></div>
+  <div class="card stat"><small>ประเมินตนเอง 8 มิติ</small><b>${f1(s.aAvg)}<span style="font-size:18px">/10</span></b><small>${s.aAfter!=null?`หลังปรับปรุง ${f1(s.aAfter)}`:`ประเมินแล้ว ${s.nScored} หัวข้อ`}</small></div>
+ </div>
+ <div class="grid g2 sec">
+  <div class="card"><h2>สุขภาพของ 6 เสาหลัก</h2><p class="muted small" style="margin:4px 0 14px">KPI = % ความสำเร็จตามเป้า · โครงการ = % คืบหน้าเฉลี่ย · กลยุทธ์ = คะแนนประเมิน ×10</p>
+   ${hp.map(([p,h])=>`<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px">${Lb(p)}<div><div class="row" style="justify-content:space-between"><b>${p.n}</b><span class="tiny muted">KPI ${f1(h.kpi)} · โครงการ ${f1(h.proj)} · กลยุทธ์ ${f1(h.strat)}</span></div>
+   <div style="display:grid;gap:3px;margin-top:4px">${bar(h.kpi,p.c)}${bar(h.proj,p.c+'99')}${bar(h.strat,p.c+'55')}</div></div></div>`).join('')}</div>
+  <div class="card"><h2>เรดาร์กลยุทธ์ CEO</h2><p class="muted small" style="margin:4px 0 6px">6 เสา TOILET + 8 มิติชีวิต · จุดอ่อนที่สุดตอนนี้: <b>${wk[0].n}</b></p>
+   ${radar(['T','O','I','L','E','T',...DIMS],[{v:Object.values(S.strat),c:'#2563eb'}])}</div>
+ </div>
+ <div class="card sec"><h2>สิ่งที่ควรทำต่อ</h2>${acts.length?`<ul style="margin:10px 0 0;padding-left:20px">${acts.map(a=>`<li style="margin:4px 0">${a}</li>`).join('')}</ul>`:'<p class="muted">ยังไม่มีรายการเร่งด่วน — เริ่มจากกรอกผล KPI และสถานะโครงการ</p>'}</div>
+ <div class="card sec" style="background:#1e3a8a;color:#fff;border:0;text-align:center"><h2>“The Ultimate Flush”</h2><p style="max-width:62ch;margin:10px auto 0;opacity:.85">ไม่ว่าคุณจะเป็นใคร ในทุกเช้าเราทุกคนมีโอกาสเท่าเทียมกันที่จะ ‘ล้าง’ สิ่งที่ไม่ดีออกไป เพื่อเตรียมพร้อมรับสิ่งที่ดีกว่าในวันนี้</p></div>`};
+
+V.framework=()=>{const Ls=[['beh','1. พฤติกรรม (Behavioral)'],['pro','2. กระบวนการ (Lean Six Sigma)'],['kpi','3. ผลลัพธ์ (KPIs)'],['pj','4. โครงการต้นแบบ'],['dig','5. Digital 7 Tools'],['life','6. บริหารชีวิต']];const L=ui.layer;
+ const body=p=>{if(L==='beh')return `<h3>${p.beh.n}</h3><p class="muted small" style="margin:2px 0 8px">${p.beh.th}</p><p style="margin:0 0 10px">“${p.beh.q}”</p><div class="note"><b>พฤติกรรม:</b> ${p.beh.a}</div>`;
+  if(L==='pro')return `<div class="row" style="justify-content:space-between"><h3>${p.n}</h3><span class="chip">${p.pro.b}</span></div><p class="muted small" style="margin:6px 0 10px">“${p.pro.q}”</p><div class="note"><b>Action:</b> ${p.pro.a}</div>`;
+  if(L==='kpi')return `<h3>${p.n}</h3><table style="margin-top:8px"><tbody>${KPI.filter(k=>k.p===p.k).map(k=>`<tr><td>${esc(k.n)}</td><td class="n">${k.hi?'≥':'≤'} ${k.t} ${esc(k.u)}</td></tr>`).join('')}</tbody></table>`;
+  if(L==='pj')return `<h3>${p.n}</h3><ol style="margin:8px 0 0;padding-left:20px">${p.pj.map(x=>`<li style="margin:5px 0"><b>${x[0]}</b><br><span class="muted small">${x[1]}</span></li>`).join('')}</ol>`;
+  if(L==='dig')return `<div class="row" style="justify-content:space-between"><h3>${p.n}</h3><span>${p.dig.t.map(t=>`<span class="chip">${t}</span>`).join(' ')}</span></div><p class="small" style="margin:8px 0">${p.dig.c}</p><div class="note"><b>Master Tool: ${p.dig.m}</b><ul style="margin:6px 0 0;padding-left:18px">${p.dig.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  return `<h3>${p.n}</h3><p style="margin:8px 0 0">${p.life}</p>`};
+ return `<div class="head"><div><h1>กรอบแนวคิด TOILET</h1><p>หนึ่งตัวอักษร หกชั้นการใช้งาน: จากพฤติกรรมของผู้นำ สู่กระบวนการ ตัวชี้วัด โครงการ เครื่องมือดิจิทัล และการบริหารชีวิต</p></div></div>
+ <div class="tabs noprint" style="margin-bottom:16px">${Ls.map(([k,t])=>`<button data-c="layer" data-k="${k}" class="${L===k?'on':''}">${t}</button>`).join('')}</div>
+ ${L==='dig'?`<p class="note" style="margin-bottom:14px">7 เครื่องมือ: Dashboards · AppSheet · IoT Sensors · Web Apps · AI Analytics · DMAIC (6σ) · SMART KPIs — วงจร MONITOR → OPERATE → ANALYZE → TARGET</p>`:''}
+ <div class="grid g3">${P.map(p=>`<div class="card" style="border-top:6px solid ${p.c}"><div class="row" style="margin-bottom:10px">${Lb(p)}<span class="muted small">${p.th}</span></div>${body(p)}</div>`).join('')}</div>`};
+
+V.kpi=()=>{const s=summary();
+ return `<div class="head"><div><h1>KPI Monitor</h1><p>กรอกผลจริงล่าสุดของแต่ละตัวชี้วัด ระบบคำนวณ % ความสำเร็จเทียบเป้าหมาย (เป้าจาก 30 Project Prototype และ Digital SMART KPI)</p></div>
+ <div class="row"><span class="chip ok">บรรลุ ${s.met}</span><span class="chip">มีข้อมูล ${s.kat.length}/${KPI.length}</span></div></div>
+ ${P.map(p=>`<div class="card sec" style="border-left:6px solid ${p.c}"><div class="row" style="margin-bottom:6px">${Lb(p)}<h2>${p.n}</h2></div>
+ <table class="stack"><thead><tr><th>ตัวชี้วัด</th><th class="n">เป้าหมาย</th><th style="width:130px">ผลจริง</th><th style="width:26%">ความสำเร็จ</th><th>สถานะ</th></tr></thead><tbody>
+ ${KPI.filter(k=>k.p===p.k).map(k=>{const a=att(k);return `<tr><td>${esc(k.n)}</td><td class="n">${k.hi?'≥':'≤'} ${k.t} ${esc(k.u)}</td>
+ <td><input type="number" step="any" inputmode="decimal" data-a="kpi" data-id="${k.id}" value="${S.kpi[k.id]??''}" placeholder="กรอกผล" aria-label="ผลจริง ${esc(k.n)}"></td>
+ <td>${a==null?'<span class="muted tiny">–</span>':`<div class="row" style="flex-wrap:nowrap">${bar(a,a>=100?'#16a34a':a>=80?'#d97706':'#dc2626')}<span class="tiny n">${f1(a)}%</span></div>`}</td>
+ <td><span class="${stCls(a)} small">${stTxt(a)}</span></td></tr>`}).join('')}</tbody></table></div>`).join('')}
+ <p class="note sec">ตัวชี้วัดแบบ “เพิ่มขึ้น/ลดลง” ให้กรอกเป็น % การเปลี่ยนแปลงเทียบฐานเดิม · DPMO ยิ่งต่ำยิ่งดี (เป้า Six Sigma = 3.4)</p>`};
+
+V.projects=()=>{const all=P.flatMap(p=>p.pj.map((x,i)=>({p,x,id:p.k+'-'+i,r:pr(p.k+'-'+i)})));
+ const cnt=Object.fromEntries(Object.keys(ST).map(k=>[k,all.filter(o=>o.r.st===k).length]));
+ const vis=all.filter(o=>(ui.pf==='all'||o.p.k===ui.pf)&&(ui.sf==='all'||o.r.st===ui.sf));const td=today();
+ return `<div class="head"><div><h1>30 โครงการต้นแบบ</h1><p>เริ่มจาก Small Win เพื่อสร้างความเชื่อมั่น แล้วขยายผลสู่การเปลี่ยนแปลงระดับวัฒนธรรมองค์กร</p></div>
+ <div class="row">${Object.entries(ST).map(([k,[t,c]])=>`<span class="chip" style="border-color:${c};color:${c}">${t} ${cnt[k]}</span>`).join('')}</div></div>
+ <div class="tabs noprint"><button data-c="pf" data-k="all" class="${ui.pf==='all'?'on':''}">ทุกเสา</button>${P.map(p=>`<button data-c="pf" data-k="${p.k}" class="${ui.pf===p.k?'on':''}">${p.l} · ${p.n}</button>`).join('')}</div>
+ <div class="tabs noprint" style="margin-top:8px"><button data-c="sf" data-k="all" class="${ui.sf==='all'?'on':''}">ทุกสถานะ</button>${Object.entries(ST).map(([k,[t]])=>`<button data-c="sf" data-k="${k}" class="${ui.sf===k?'on':''}">${t}</button>`).join('')}</div>
+ <div class="card sec scroll"><table class="stack"><thead><tr><th>โครงการ</th><th style="width:150px">สถานะ</th><th style="width:110px">% คืบหน้า</th><th style="width:150px">ผู้รับผิดชอบ</th><th style="width:160px">กำหนดเสร็จ</th></tr></thead><tbody>
+ ${vis.length?vis.map(o=>{const od=o.r.due&&o.r.due<td&&o.r.st!=='done';return `<tr><td><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${Lb(o.p)}<div><b>${esc(o.x[0])}</b><br><span class="muted tiny">${esc(o.x[1])}</span>${od?'<br><span class="bad tiny">เกินกำหนด</span>':''}</div></div></td>
+ <td><select data-a="pj" data-f="st" data-id="${o.id}" style="color:${ST[o.r.st][1]}">${Object.entries(ST).map(([k,[t]])=>`<option value="${k}" ${o.r.st===k?'selected':''}>${t}</option>`).join('')}</select></td>
+ <td><input type="number" min="0" max="100" data-a="pj" data-f="pg" data-id="${o.id}" value="${o.r.pg}"></td>
+ <td><input type="text" data-a="pj" data-f="own" data-id="${o.id}" value="${esc(o.r.own)}" placeholder="ชื่อ"></td>
+ <td><input type="date" data-a="pj" data-f="due" data-id="${o.id}" value="${esc(o.r.due)}"></td></tr>`}).join(''):'<tr><td colspan="5" class="muted">ไม่มีโครงการตามตัวกรองนี้</td></tr>'}</tbody></table></div>`};
+
+V.matrix=()=>{const dimCount=DIMS.map(d=>S.tasks.filter(t=>t.d===d&&t.q<2&&!t.done).length);
+ return `<div class="head"><div><h1>TOILET Matrix Success</h1><p>มากกว่าการจัดการเวลา คือการล้างขยะชีวิตเพื่อเปิดพื้นที่ให้ 8 มิติแห่งความสำเร็จ</p></div></div>
+ <form class="card noprint" id="taskForm"><div class="grid" style="grid-template-columns:minmax(0,2fr) repeat(auto-fit,minmax(140px,1fr));gap:10px">
+ <input type="text" id="tT" placeholder="เพิ่มเรื่องที่ต้องจัดการ…" required aria-label="เรื่อง">
+ <select id="tD" aria-label="มิติชีวิต">${DIMS.map(d=>`<option>${d}</option>`).join('')}</select>
+ <select id="tQ" aria-label="Quadrant">${Q.map(q=>`<option value="${q.k}" ${q.k===1?'selected':''}>${q.t.slice(0,2)} · ${q.v}</option>`).join('')}</select>
+ <button class="btn pri">+ เพิ่ม</button></div></form>
+ <div class="row sec">${DIMS.map((d,i)=>`<span class="chip" style="border-color:${DIMC[i]}">${i+1}.${d} <b>${dimCount[i]}</b></span>`).join('')}<span class="tiny muted">= จำนวนเรื่องสำคัญ (Q1+Q2) ที่ยังเปิดอยู่ต่อมิติ</span></div>
+ <div class="grid qg sec">${Q.map(q=>{const ts=S.tasks.filter(t=>t.q===q.k);return `<div class="card" style="border-top:6px solid ${q.c}">
+ <div class="row" style="justify-content:space-between"><h2 style="color:${q.c}">${q.t}</h2><span class="chip">${q.v}</span></div><p class="muted small" style="margin:4px 0 10px">${q.d}</p>
+ ${ts.length?ts.map(t=>`<div class="row" style="flex-wrap:nowrap;padding:8px 0;border-bottom:1px solid var(--line)">
+  <input type="checkbox" data-a="tdone" data-id="${t.id}" ${t.done?'checked':''} style="width:22px;height:22px;flex:none" aria-label="เสร็จ">
+  <div style="flex:1"><span style="${t.done?'text-decoration:line-through;opacity:.55':''}">${esc(t.t)}</span> <span class="chip tiny">${esc(t.d)}</span></div>
+  <select data-a="tq" data-id="${t.id}" style="width:auto;min-height:36px;padding:4px" aria-label="ย้าย">${Q.map(x=>`<option value="${x.k}" ${x.k===t.q?'selected':''}>${x.t.slice(0,2)}</option>`).join('')}</select>
+  <button class="btn" style="min-height:36px;padding:4px 10px" data-c="tdel" data-id="${t.id}" aria-label="ลบ">✕</button></div>`).join(''):'<p class="muted small">ว่าง</p>'}
+ ${q.k===3?`<div class="row" style="margin-top:12px"><button class="btn" style="background:linear-gradient(45deg,#ef4444,#f97316);color:#fff;border:0;font-weight:600" data-c="flush">FLUSH WASTE</button>${S.flushed?`<button class="btn" data-c="unflush">ย้อนกลับ (${S.flushed.length})</button>`:''}</div>`:''}</div>`}).join('')}</div>
+ <div class="row sec noprint"><button class="btn" data-c="cleardone">ลบรายการที่เสร็จแล้ว</button></div>
+ <div class="card sec" style="background:var(--nav);color:#fff;border:0"><h2 style="text-align:center;margin-bottom:16px">The CEO Wisdom: ปรัชญา TOILET แห่งความสำเร็จ</h2>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr))">${P.map(p=>`<div style="background:#ffffff10;border-radius:14px;padding:14px;text-align:center"><div style="font-size:26px;font-weight:700;color:${p.c}">${p.l}</div><div class="tiny" style="opacity:.7">${p.n}</div><p class="small" style="margin:6px 0 0">${p.life}</p></div>`).join('')}</div></div>`};
+
+function advisor(){const sc=S.items.filter(i=>i.s>0);if(!sc.length)return '<p class="muted">กรอกคะแนนอย่างน้อย 1 หัวข้อเพื่อดูบทวิเคราะห์</p>';
+ const strong=sc.filter(i=>i.s>=8),crit=sc.filter(i=>i.s<4),q2=sc.filter(i=>i.q===1&&i.s<7),let_=sc.filter(i=>i.q>=2);
+ const li=a=>a.map(i=>`<li>${esc(i.t)} <span class="muted">(${esc(i.d)} · ${i.s}/10)</span></li>`).join('');
+ return `<div class="grid g2">
+ <div><h3 class="ok">จุดแข็ง (≥ 8)</h3>${strong.length?`<ul>${li(strong)}</ul>`:'<p class="muted small">ยังไม่มี</p>'}</div>
+ <div><h3 class="bad">จุดวิกฤต (&lt; 4)</h3>${crit.length?`<ul>${li(crit)}</ul><p class="small">ใช้ Transparency (T): ยอมรับสถานะจริง แล้วกำหนดก้าวแรกที่ทำได้ภายใน 7 วัน</p>`:'<p class="muted small">ไม่มี</p>'}</div>
+ <div><h3>โอกาส Transformation (Q2)</h3>${q2.length?`<ul>${q2.map(i=>`<li>${esc(i.t)} → ${esc(DACT[i.d]?.[1]||'')}</li>`).join('')}</ul>`:'<p class="muted small">ไม่มีหัวข้อ Q2 ที่ต่ำกว่า 7</p>'}</div>
+ <div><h3>Letting Go (Q3/Q4)</h3>${let_.length?`<ul>${let_.map(i=>`<li>${esc(i.t)} — ${i.q===2?'มอบหมาย/ใช้ระบบอัตโนมัติ':'พิจารณาตัดทิ้ง (Flush)'}</li>`).join('')}</ul>`:'<p class="muted small">ไม่มีหัวข้อใน Q3/Q4</p>'}</div></div>
+ <div class="note" style="margin-top:12px"><b>คำถามสะท้อนตนเอง:</b> หัวข้อใดที่ถ้าดีขึ้น 2 คะแนน จะดึงมิติอื่นขึ้นตามมา? · อะไรที่ฉันยังแบกไว้เพราะอีโก้? · สัปดาห์นี้ฉันจะ Flush อะไร 1 อย่าง?</div>
+ <p class="tiny muted">บทวิเคราะห์อัตโนมัติจากคะแนนเท่านั้น ใช้ประกอบการตัดสินใจของผู้ประเมิน</p>`}
+V.assess=()=>{const pf=S.prof;const items=[...S.items].sort((a,b)=>a.q-b.q||a.s-b.s);const plan=S.items.filter(i=>i.s>0).sort((a,b)=>a.s-b.s);const s=summary();
+ const dimAvg=(f)=>DIMS.map(d=>{const a=S.items.filter(i=>i.d===d&&i.s>0);return a.length?avg(a.map(i=>f==='a'?(i.a||i.s):i.s)):0});
+ return `<div class="head"><div><h1>Matrix Success Checklist</h1><p>แบบประเมินและวางแผนพัฒนาตนเอง 8 มิติชีวิต: ประเมิน → วางแผน → ติดตามผล</p></div>
+ <div class="row noprint"><span class="chip">คะแนนเฉลี่ย ${f1(s.aAvg)} / 10</span><button class="btn" data-c="print">พิมพ์ / PDF</button></div></div>
+ <div class="card"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+ ${[['name','ชื่อ-นามสกุล ผู้ประเมิน','text'],['pos','ตำแหน่ง / แผนก','text'],['org','บริษัท / ฝ่าย','text'],['date','วันที่ประเมิน','date'],['time','เวลา','time']].map(([k,l,t])=>`<label class="small muted">${l}<input type="${t}" data-a="prof" data-f="${k}" value="${esc(pf[k])}"></label>`).join('')}</div></div>
+ <form class="card sec noprint" id="itemForm"><h3 style="margin-bottom:10px">เพิ่มหัวข้อการประเมินใหม่</h3><div class="grid" style="grid-template-columns:minmax(0,2fr) repeat(auto-fit,minmax(130px,1fr));gap:10px">
+ <input type="text" id="iT" placeholder="ชื่อหัวข้อประเมิน" required aria-label="หัวข้อ"><select id="iD" aria-label="มิติ">${DIMS.map(d=>`<option>${d}</option>`).join('')}</select>
+ <select id="iP" aria-label="TOILET">${P.map(p=>`<option value="${p.k}">${p.l} - ${p.n}</option>`).join('')}</select>
+ <select id="iQ" aria-label="Matrix">${Q.map(q=>`<option value="${q.k}" ${q.k===1?'selected':''}>${q.t.slice(0,2)}</option>`).join('')}</select><button class="btn pri">+ เพิ่ม</button></div></form>
+ <div class="card sec"><h2>ขั้นตอนที่ 1: ประเมินสถานะปัจจุบัน</h2><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>#</th><th>หัวข้อประเมิน</th><th>TOILET</th><th>มิติชีวิต</th><th style="width:110px">Matrix</th><th style="width:110px">คะแนน (1-10)</th><th class="noprint"></th></tr></thead><tbody>
+ ${items.map((i,n)=>`<tr style="${i.s>0&&i.s<=3?'background:#fee2e255':''}"><td class="muted">${n+1}</td><td><b>${esc(i.t)}</b></td><td>${PK[i.p]?Lb(PK[i.p]):''}</td><td><span class="chip">${esc(i.d)}</span></td>
+ <td><select data-a="it" data-f="q" data-id="${i.id}">${Q.map(q=>`<option value="${q.k}" ${q.k===i.q?'selected':''}>${q.t.slice(0,2)}</option>`).join('')}</select></td>
+ <td><input type="number" min="0" max="10" data-a="it" data-f="s" data-id="${i.id}" value="${i.s}"></td><td class="noprint"><button class="btn" style="min-height:36px;padding:4px 10px" data-c="idel" data-id="${i.id}" aria-label="ลบ">✕</button></td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card sec"><h2>ขั้นตอนที่ 2: แผนงานและการประเมินหลังปรับปรุง</h2><p class="muted small">แสดงเฉพาะหัวข้อที่ให้คะแนนแล้ว เรียงจากคะแนนต่ำสุด</p><div class="scroll"><table class="stack"><thead><tr><th>หัวข้อ</th><th class="n">ก่อน</th><th>รายละเอียดปรับปรุง</th><th style="width:96px">หลัง</th><th style="width:96px">% คืบหน้า</th><th>ผลลัพธ์</th></tr></thead><tbody>
+ ${plan.length?plan.map(i=>`<tr><td><b>${esc(i.t)}</b></td><td class="n ${i.s<=3?'bad':''}">${i.s}</td><td><textarea data-a="it" data-f="plan" data-id="${i.id}" rows="1" placeholder="ระบุแผนการปรับปรุง…">${esc(i.plan)}</textarea></td>
+ <td><input type="number" min="0" max="10" data-a="it" data-f="a" data-id="${i.id}" value="${i.a}"></td><td><input type="number" min="0" max="100" data-a="it" data-f="pg" data-id="${i.id}" value="${i.pg}"></td>
+ <td><input type="text" data-a="it" data-f="res" data-id="${i.id}" value="${esc(i.res)}" placeholder="ผลลัพธ์ที่ได้"></td></tr>`).join(''):'<tr><td colspan="6" class="muted">ยังไม่มีหัวข้อที่ให้คะแนน</td></tr>'}</tbody></table></div></div>
+ <div class="grid g2 sec"><div class="card"><h2>ขั้นตอนที่ 3: ติดตามผล 8 มิติ</h2><p class="small muted">น้ำเงิน = ก่อนปรับปรุง · เขียวเส้นประ = หลังปรับปรุง</p>${radar(DIMS,[{v:dimAvg('b'),c:'#6366f1'},{v:dimAvg('a'),c:'#10b981',dash:1}])}</div>
+ <div class="card"><h2>Strategic Advisor</h2>${advisor()}</div></div>
+ <div class="card sec"><div class="row" style="justify-content:space-between"><div><p class="tiny muted" style="margin:0">ลายเซ็นผู้ประเมิน / CEO Approval</p><div style="border-bottom:1px solid var(--mut);width:240px;height:40px"></div></div><div style="text-align:right"><p class="tiny muted" style="margin:0">Designed by</p><b>TKO_KIITANAN ONSEE</b></div></div></div>`};
+
+function genPlan(){const s=S.strat,A=[];
+ P.forEach(p=>{const v=s[p.k],ks=KPI.filter(k=>k.p===p.k).map(k=>k.n).slice(0,2).join(', ');
+  if(v<=3)A.push({pr:'critical',tg:p.n,t:`เร่งกู้เสา ${p.n}`,d:`คะแนน ${v}/10 — เริ่ม “${p.pj[0][0]}” ทันที (${p.pj[0][1]}) และติดตาม ${ks}`});
+  else if(v<=6)A.push({pr:'high',tg:p.n,t:`ยกระดับ ${p.n}`,d:`คะแนน ${v}/10 — วางแผน “${p.pj[1][0]}” ภายในไตรมาสนี้ ใช้ ${p.dig.m} วัดผล`});
+  else if(v>=9)A.push({pr:'low',tg:p.n,t:`ต่อยอดจุดแข็ง ${p.n}`,d:`คะแนน ${v}/10 — ถ่ายทอดแนวปฏิบัติให้ทีม: ${p.beh.a}`});
+  else A.push({pr:'low',tg:p.n,t:`รักษามาตรฐาน ${p.n}`,d:`คะแนน ${v}/10 — ทบทวนรายเดือนผ่าน ${p.dig.m}`})});
+ DIMS.forEach(d=>{const v=s[d];if(v<=3)A.push({pr:'critical',tg:d,t:`มิติ${d}: แก้ทันที`,d:`คะแนน ${v}/10 — ${DACT[d][0]}`});else if(v<=6)A.push({pr:'high',tg:d,t:`มิติ${d}: วางแผนพัฒนา`,d:`คะแนน ${v}/10 — ${DACT[d][1]}`})});
+ if(s.L<=6||s['งาน']<=6)A.push({pr:'medium',tg:'Letting Go',t:'มอบหมายและทำให้อัตโนมัติ',d:'ย้ายประชุมที่สรุปผ่านอีเมลได้, งานธุรการซ้ำซ้อน และการจ่ายบิลรายเดือน (Auto-pay) ออกจากเวลาของคุณ'});
+ if(s.T1<=6||s.E<=6)A.push({pr:'medium',tg:'สื่อสาร',t:'ลดภาระตอบสนองเฉพาะหน้า',d:'ตั้งช่วงเวลาตอบแชท/อีเมลวันละ 2 รอบ และใช้ Weekly CEO Brief แทนการตอบรายคน'});
+ const all=Object.entries(s).sort((a,b)=>a[1]-b[1]);const nm=k=>PK[k]?PK[k].n:k;const av=avg(Object.values(s));
+ S.plan={at:new Date().toLocaleString('th-TH'),sum:`คะแนนเฉลี่ย ${f1(av)}/10 — จุดที่ต้องเร่งคือ ${nm(all[0][0])} (${all[0][1]}) และ ${nm(all[1][0])} (${all[1][1]}) ส่วนจุดแข็งคือ ${nm(all.at(-1)[0])} (${all.at(-1)[1]}) ให้ใช้จุดแข็งนี้เป็นแรงส่งในการแก้จุดอ่อน`,acts:A}}
+const PRL={critical:['สำคัญ & เร่งด่วน (DO)','#ef4444'],high:['สำคัญ ไม่เร่งด่วน (PLAN)','#f59e0b'],medium:['ไม่สำคัญ แต่เร่งด่วน (DELEGATE)','#3b82f6'],low:['รักษา / ต่อยอด (MAINTAIN)','#10b981']};
+function status(){const a=avg(Object.values(S.strat));return a>=8?['สมดุลยอดเยี่ยม','ok']:a>=5?['ต้องเฝ้าระวัง','warn']:['วิกฤตความเสี่ยง','bad']}
+const slider=(k,l,c)=>`<label style="display:block"><div class="row" style="justify-content:space-between"><span class="small">${l}</span><b id="sv-${k}" style="color:${c}">${S.strat[k]}</b></div><input type="range" min="0" max="10" data-a="ss" data-k="${k}" value="${S.strat[k]}" style="width:100%;accent-color:${c};min-height:32px"></label>`;
+V.strategy=()=>{const st=status();const pl=S.plan;
+ return `<div class="head"><div><h1>CEO Strategy Action Plan</h1><p>ให้คะแนน 6 เสา TOILET และ 8 มิติชีวิต แล้วสร้างแผนลำดับความสำคัญแบบ 4 Quadrant</p></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+ <div class="card"><h2>กลยุทธ์กระบวนการ (TOILET)</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:12px">${P.map(p=>slider(p.k,`${p.l} · ${p.n}`,p.c)).join('')}</div>
+ <h2 class="sec">8 มิติชีวิต</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:12px">${DIMS.map((d,i)=>slider(d,`${i+1}. ${d}`,DIMC[i])).join('')}</div></div>
+ <div class="card"><div id="sRadar">${radar(['T','O','I','L','E','T',...DIMS],[{v:Object.values(S.strat),c:'#2563eb'}])}</div>
+ <div class="note" style="text-align:center;margin:10px 0"><span class="tiny">Balance Status</span><br><b id="sStat" class="${st[1]}" style="font-size:20px">${st[0]}</b></div>
+ <button class="btn dark" style="width:100%" data-c="gen">วิเคราะห์แผนลำดับความสำคัญ</button></div></div>
+ ${pl?`<div class="card sec" style="background:var(--nav);color:#fff;border:0"><p class="tiny" style="margin:0;opacity:.7">Strategic Briefing · ${esc(pl.at)}</p><p style="font-size:18px;margin:8px 0 0">${esc(pl.sum)}</p><div class="row noprint" style="margin-top:12px"><button class="btn" data-c="print" style="background:#fff;color:var(--nav)">Export PDF</button></div></div>
+ <div class="grid g2 sec">${Object.entries(PRL).map(([k,[t,c]])=>{const a=pl.acts.filter(x=>x.pr===k);return `<div class="card" style="border-top:6px solid ${c}"><h2 style="color:${c}">${t}</h2>${a.length?a.map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>${esc(x.t)}</b><span class="chip tiny">${esc(x.tg)}</span></div><p class="small muted" style="margin:4px 0 0">${esc(x.d)}</p></div>`).join(''):'<p class="muted small">ไม่มีรายการ</p>'}</div>`}).join('')}</div>`:''}`};
+
+V.data=()=>`<div class="head"><div><h1>ข้อมูล & ตั้งค่า</h1><p>ข้อมูลทั้งหมดบันทึกอัตโนมัติในเบราว์เซอร์เครื่องนี้ สำรองด้วยการ Export เป็น JSON แล้ว Import กลับหรือย้ายไปเครื่องอื่นได้</p></div></div>
+ <div class="grid g2"><div class="card"><h2>Export</h2><p class="small muted">คัดลอกข้อความ JSON หรือดาวน์โหลดเป็นไฟล์</p><textarea id="expTxt" rows="7" readonly style="font-size:13px;font-family:monospace">${esc(JSON.stringify(S))}</textarea>
+ <div class="row" style="margin-top:10px"><button class="btn pri" data-c="copy">คัดลอก JSON</button><button class="btn" data-c="dl">ดาวน์โหลดไฟล์</button></div></div>
+ <div class="card"><h2>Import</h2><p class="small muted">เลือกไฟล์ .json ที่ Export ไว้ หรือวาง JSON แล้วกดนำเข้า</p><input type="file" id="impFile" accept=".json,application/json" style="margin-bottom:10px">
+ <textarea id="impTxt" rows="4" placeholder="วาง JSON ที่นี่" style="font-size:13px;font-family:monospace"></textarea><div class="row" style="margin-top:10px"><button class="btn pri" data-c="imp">นำเข้า</button><span id="impMsg" class="small"></span></div></div>
+ <div class="card"><h2>ข้อมูลตัวอย่าง</h2><p class="small muted">เติมผล KPI, สถานะโครงการ และคะแนนประเมินแบบสมมติ เพื่อทดลองดู Dashboard</p><button class="btn" data-c="sample">โหลดข้อมูลตัวอย่าง</button></div>
+ <div class="card"><h2>รีเซ็ตระบบ</h2><p class="small muted">ล้างข้อมูลทั้งหมดและเริ่มใหม่ (ควร Export สำรองก่อน)</p><button class="btn danger" data-c="reset">${ui.reset?'กดอีกครั้งเพื่อยืนยันการล้างข้อมูล':'ล้างข้อมูลทั้งหมด'}</button></div></div>
+ <p class="note sec">TOILET of CEO Framework v4.0 — รวม Draft 2–12: Behavioral · Lean Six Sigma · KPI Monitor · 30 Project Prototype · Digital 7 Tools · Matrix Success · Checklist · Strategy Action Plan · นิยามและพัฒนาโดย TKO_Kiitanan ONSEE</p>`;
+
+function sample(){const r=[28,31,84,72,12,22,95,5.1,97,18,6,11,41,8.6,35,96,27,7,21];KPI.forEach((k,i)=>S.kpi[k.id]=r[i]);
+ const sts=['done','doing','doing','todo','hold'];P.forEach((p,pi)=>p.pj.forEach((_,i)=>{const st=sts[(i+pi)%5];S.proj[p.k+'-'+i]={st,pg:st==='done'?100:st==='doing'?30+((i*17+pi*9)%50):st==='hold'?20:0,own:'',due:''}}));
+ const sc=[6,8,4,5,3,7,5,6];S.items.forEach((it,i)=>{it.s=sc[i%8];it.a=Math.min(10,it.s+(i%3))});
+ Object.assign(S.strat,{T1:7,O:6,I:8,L:4,E:6,T2:5,'สุขภาพ':5,'ทักษะ':7,'งาน':8,'เงิน':6,'ครอบครัว':4,'สังคม':6,'ท่องเที่ยว':3,'แบ่งปัน':5});S.sample=true}
+
+/* ===================== ROUTER & EVENTS ===================== */
+const view=document.getElementById('view');
+function render(){let r=location.hash.slice(1);if(!V[r])r='home';const y=window.scrollY;view.innerHTML=V[r]();
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));render.y=y}
+window.addEventListener('hashchange',()=>{ui.reset=false;render();window.scrollTo(0,0)});
+const keep=f=>{const y=window.scrollY;f();window.scrollTo(0,y)};
+document.addEventListener('change',e=>{const t=e.target,a=t.dataset.a;if(!a)return;
+ if(a==='kpi'){S.kpi[t.dataset.id]=t.value===''?null:+t.value}
+ else if(a==='pj'){const r=pr(t.dataset.id),f=t.dataset.f;r[f]=f==='pg'?Math.max(0,Math.min(100,+t.value||0)):t.value;if(f==='st'&&t.value==='done')r.pg=100}
+ else if(a==='tdone'){const x=S.tasks.find(z=>z.id===t.dataset.id);if(x)x.done=t.checked}
+ else if(a==='tq'){const x=S.tasks.find(z=>z.id===t.dataset.id);if(x)x.q=+t.value}
+ else if(a==='prof'){S.prof[t.dataset.f]=t.value;save();return}
+ else if(a==='it'){const x=S.items.find(z=>z.id===t.dataset.id),f=t.dataset.f;if(!x)return;
+  if(f==='plan'||f==='res'){x[f]=t.value;save();return}x[f]=Math.max(0,Math.min(f==='pg'?100:10,+t.value||0));if(f==='q')x.q=+t.value}
+ else if(a==='ss'){save();return}
+ else if(t.id==='impFile'){const fl=t.files[0];if(fl)fl.text().then(x=>{document.getElementById('impTxt').value=x});return}
+ save();keep(render)});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.a!=='ss')return;const k=t.dataset.k;S.strat[k]=+t.value;
+ document.getElementById('sv-'+k).textContent=t.value;document.getElementById('sRadar').innerHTML=radar(['T','O','I','L','E','T',...DIMS],[{v:Object.values(S.strat),c:'#2563eb'}]);
+ const st=status(),el=document.getElementById('sStat');el.textContent=st[0];el.className=st[1]});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='taskForm'){const t=document.getElementById('tT').value.trim();if(!t)return;S.tasks.push({id:uid(),t,d:document.getElementById('tD').value,q:+document.getElementById('tQ').value,done:false})}
+ if(f.id==='itemForm'){const t=document.getElementById('iT').value.trim();if(!t)return;S.items.push({id:uid(),t,d:document.getElementById('iD').value,p:document.getElementById('iP').value,q:+document.getElementById('iQ').value,s:0,a:0,plan:'',pg:0,res:''})}
+ save('เพิ่มแล้ว');keep(render)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c,id=b.dataset.id;
+ if(c!=='reset')ui.reset=false;
+ const act={layer:()=>ui.layer=b.dataset.k,pf:()=>ui.pf=b.dataset.k,sf:()=>ui.sf=b.dataset.k,
+ tdel:()=>{S.tasks=S.tasks.filter(t=>t.id!==id);save('ลบแล้ว')},
+ flush:()=>{const f=S.tasks.filter(t=>t.q===3);if(!f.length)return;S.flushed=f;S.tasks=S.tasks.filter(t=>t.q!==3);save('Flush แล้ว 🚽')},
+ unflush:()=>{S.tasks.push(...(S.flushed||[]));S.flushed=null;save('ย้อนกลับแล้ว')},
+ cleardone:()=>{S.tasks=S.tasks.filter(t=>!t.done);save('ล้างรายการที่เสร็จแล้ว')},
+ idel:()=>{S.items=S.items.filter(i=>i.id!==id);save('ลบแล้ว')},
+ gen:()=>{genPlan();save('สร้างแผนแล้ว')},
+ print:()=>{try{window.print()}catch(x){}},
+ copy:()=>{const t=document.getElementById('expTxt');navigator.clipboard?.writeText(t.value).then(()=>save('คัดลอกแล้ว'),()=>{t.select();save('เลือกข้อความแล้ว กด Ctrl+C')});return 1},
+ dl:()=>{try{const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='toilet-ceo-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(x){}return 1},
+ imp:()=>{const m=document.getElementById('impMsg');try{const d=JSON.parse(document.getElementById('impTxt').value);if(d.v!==4||!d.strat)throw 0;S=d;save('นำเข้าแล้ว')}catch(x){m.textContent='ไฟล์ไม่ถูกต้อง';m.className='bad small';return 1}},
+ sample:()=>{sample();save('โหลดตัวอย่างแล้ว')},
+ reset:()=>{if(!ui.reset){ui.reset=true;return}ui.reset=false;S=blank();save('ล้างข้อมูลแล้ว')}}[c];
+ if(act&&!act())keep(render)});
+render();
+}
+</script>
+</body>
+</html>
